@@ -2,7 +2,7 @@
   "Group": "org.achymake.banip",
   "Main": "org.achymake.banip.BanIP",
   "Name": "BanIP",
-  "Version": "87d03be09-1.0.0",
+  "Version": "1.0.0",
   "Authors": [
     {
       "Name": "AchyMake"
