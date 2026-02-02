@@ -3,7 +3,7 @@ package org.achymake.banip;
 import com.hypixel.hytale.server.core.event.events.player.PlayerSetupConnectEvent;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
-import org.achymake.banip.commands.IPBanCommand;
+import org.achymake.banip.commands.BanIPCommand;
 import org.achymake.banip.handlers.FileHandler;
 import org.achymake.banip.listeners.PlayerSetupConnect;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
@@ -20,7 +20,7 @@ public class BanIP extends JavaPlugin {
         instance = this;
         fileHandler = new FileHandler();
         getFileHandler().create();
-        getCommandRegistry().registerCommand(new IPBanCommand());
+        getCommandRegistry().registerCommand(new BanIPCommand());
         getEventRegistry().registerGlobal(PlayerSetupConnectEvent.class, PlayerSetupConnect::onPlayerSetupConnect);
     }
     public FileHandler getFileHandler() {

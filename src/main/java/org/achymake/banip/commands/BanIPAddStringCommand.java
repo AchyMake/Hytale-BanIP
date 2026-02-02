@@ -11,7 +11,8 @@ import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 
 import java.awt.*;
 
-public class IPBanRemoveStringCommand extends CommandBase {
+
+public class BanIPAddStringCommand extends CommandBase {
     private BanIP getInstance() {
         return BanIP.getInstance();
     }
@@ -19,21 +20,21 @@ public class IPBanRemoveStringCommand extends CommandBase {
         return getInstance().getFileHandler();
     }
     private final RequiredArg<String> ipValue;
-    public IPBanRemoveStringCommand() {
-        super("remove", "ip ban");
+    public BanIPAddStringCommand() {
+        super("add", "ban ip add");
         ipValue = withRequiredArg("ipString", "server.commands.argtype.string.desc", ArgTypes.STRING);
-        requirePermission("essentials.command.ban");
+        requirePermission("hytale.command.ban-ip");
     }
     @Override
     protected void executeSync(@NonNullDecl CommandContext commandContext) {
         var ipString = this.ipValue.get(commandContext);
         var ipBanned = getFileHandler().getBannedIP();
         if (ipBanned != null) {
-            if (getFileHandler().removeIPBanned(ipString)) {
+            if (getFileHandler().addIPBanned(ipString)) {
                 commandContext.sendMessage(Message.join(
-                        Message.raw("You removed ").color(Color.ORANGE),
+                        Message.raw("You added ").color(Color.ORANGE),
                         Message.raw(ipString + " "),
-                        Message.raw("from ip-ban").color(Color.ORANGE)
+                        Message.raw("to ip-ban").color(Color.ORANGE)
                 ));
             } else commandContext.sendMessage(Message.raw("Seems like an there was an error while saving the file").color(Color.RED));
         } else commandContext.sendMessage(Message.raw("Seems like the file doesn't exist").color(Color.RED));

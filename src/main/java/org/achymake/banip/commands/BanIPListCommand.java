@@ -9,16 +9,16 @@ import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 
 import java.awt.*;
 
-public class IPBanListCommand extends CommandBase {
+public class BanIPListCommand extends CommandBase {
     private BanIP getInstance() {
         return BanIP.getInstance();
     }
     private FileHandler getFileHandler() {
         return getInstance().getFileHandler();
     }
-    public IPBanListCommand() {
-        super("list", "ip ban");
-        requirePermission("essentials.command.ban");
+    public BanIPListCommand() {
+        super("list", "ban ip list");
+        requirePermission("hytale.command.ban-ip");
     }
     @Override
     protected void executeSync(@NonNullDecl CommandContext commandContext) {
